@@ -598,6 +598,23 @@ html[lang="en"] .table-draw[data-toss="hold"] .draw-name {
 .slot-btn.is-used .slot-state { color: var(--used-ink); }
 .slot-btn.is-used .slot-state::before { content: "✓ "; }
 
+.slot-btn:disabled,
+.slot-btn.is-locked {
+  cursor: default;
+  opacity: 1;
+  color: var(--muted);
+  background: var(--bg);
+  border-color: var(--border);
+  box-shadow: inset 4px 0 0 var(--border);
+  -webkit-text-fill-color: var(--muted);
+}
+.slot-btn:disabled:active,
+.slot-btn.is-locked:active { background: var(--bg); }
+.slot-btn:disabled .slot-name,
+.slot-btn.is-locked .slot-name,
+.slot-btn:disabled .slot-state,
+.slot-btn.is-locked .slot-state { color: var(--muted); }
+
 .base-btn {
   flex: 0.72 1 auto;
   min-height: 84px;

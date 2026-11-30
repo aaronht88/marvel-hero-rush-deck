@@ -1,10 +1,15 @@
 // =============================================================
 // Table-top battle counter.
 // Counts Call 1/2/3 and 基地部署 for the player facing the phone.
-// It does not enforce rules: every tap toggles, nothing is blocked.
-// 結束回合 resets those marks, rotates the board, and swaps colors.
+// Available taps still toggle, including a second tap that clears a
+// used mark. One limit is enforced: while opening is true (the first
+// player's first turn only), Call 2 and Call 3 are disabled. They do
+// not toggle, do not become used, and do not start the clock. Call 1
+// and 基地部署 stay usable. 結束回合 resets the marks, clears opening,
+// rotates the board, and swaps colors, so the second player's first
+// turn and every later turn allow all three Calls and 基地部署.
 // 直向／橫向 only changes which way the board faces. It does not reset
-// counts, timers, or the first-player draw.
+// counts, timers, the first-player draw, or this opening limit.
 //
 // A fresh page, or 清空, starts at 抽先後攻: a gold coin, front FIRST
 // and back SECOND. One tap tosses it through space. Gravity, a random
@@ -108,14 +113,22 @@
       const legacy = raw.drawn !== true && raw.drawn !== false;
       const drawn = legacy ? true : raw.drawn === true;
       if (!drawn) return fresh(orientMode);
+      const opening = raw.opening === true;
+      const calls = raw.calls.map(Boolean);
+      // Opening allows Call 1 only. Drop any Call 2/3 marks saved
+      // before this limit, or left behind by an older session.
+      if (opening) {
+        calls[1] = false;
+        calls[2] = false;
+      }
       return {
         side: raw.side,
-        calls: raw.calls.map(Boolean),
+        calls: calls,
         base: !!raw.base,
         orient: orientMode,
         clock: clockFrom(raw.clock),
         drawn: true,
-        opening: raw.opening === true
+        opening: opening
       };
     } catch (e) {
       return fresh();
@@ -682,11 +695,17 @@
     if (theme) theme.setAttribute("content", state.side === "b" ? "#070b12" : "#09090b");
 
     stage.querySelectorAll("[data-call]").forEach((btn) => {
-      const used = !!state.calls[Number(btn.dataset.call)];
+      const i = Number(btn.dataset.call);
+      const locked = !!(state.opening && i > 0);
+      const used = !locked && !!state.calls[i];
+      btn.disabled = locked;
+      if (locked) btn.setAttribute("aria-disabled", "true");
+      else btn.removeAttribute("aria-disabled");
       btn.setAttribute("aria-pressed", used ? "true" : "false");
       btn.classList.toggle("is-used", used);
+      btn.classList.toggle("is-locked", locked);
       const st = btn.querySelector(".slot-state");
-      if (st) st.textContent = used ? label("tableUsed") : label("tableUnused");
+      if (st) st.textContent = locked ? label("tableCallLocked") : (used ? label("tableUsed") : label("tableUnused"));
     });
 
     const base = document.getElementById("btn-base");
@@ -702,7 +721,9 @@
       else turnLabel.textContent = label("tableYourTurn");
       turnLabel.classList.toggle("is-first", !pre && state.opening);
     }
-    if (hintEl) hintEl.textContent = pre ? label("tableDrawHint") : label("tableHint");
+    if (hintEl) {
+      hintEl.textContent = pre ? label("tableDrawHint") : (state.opening ? label("tableOpeningHint") : label("tableHint"));
+    }
     if (pre && !toss) resetCoinPose();
     else if (drawBtn && !pre) drawBtn.setAttribute("aria-label", label("tableCoinAria"));
     document.title = label("tableDocTitle");
@@ -714,10 +735,15 @@
     }
   }
 
+  function callLocked(i) {
+    return !!(state.opening && i > 0);
+  }
+
   document.getElementById("table-calls").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-call]");
     if (!btn || !state.drawn) return;
     const i = Number(btn.dataset.call);
+    if (callLocked(i) || btn.disabled || btn.getAttribute("aria-disabled") === "true") return;
     startIfIdle();
     state.calls[i] = !state.calls[i];
     save();
