@@ -31,6 +31,7 @@ const CARD_SETS = {
   "PB01-B": "PB01-B · Promotion Pack B",
   PB02: "PB02 · Promotion Pack",
   TB01: "TB01 · Treasure Booster",
+  TR02: "TR02",
   BP01: "BP01 · The Avengers (Booster)",
   SD01: "SD01 · REALITY (Starter)",
   SD02: "SD02 · MIND (Starter)",
@@ -730,7 +731,8 @@ const CARDS = [{"id": "BP01-001", "card_no": "BP01-001", "name": "「Antimatter�
 {"id": "CB01-006", "card_no": "CB01-006", "name": "「蜘蛛宿敌」绿魔", "type": "Character", "level": 1, "power": "500", "attackRange": "3", "attribute": "Blue", "feature": "多元/人类/邪恶六人组", "effect": "起动【战区/回合1次】：裁剪我方卡组顶1张卡。如此做后，我方抽2张卡，并且把战区的此卡移动至敌方基地。\n触发【场上/回合1次】：我方回合开始时，若此卡拥有者为敌方，则裁剪我方卡组底3张卡。", "rarity": "CR", "set": "CB01", "art": "img/cards/CB01-006.webp"},
 {"id": "CB01-006-V2", "card_no": "CB01-006", "name": "「蜘蛛宿敌」绿魔", "type": "Character", "level": 1, "power": "500", "attackRange": "3", "attribute": "Blue", "feature": "多元/人类/邪恶六人组", "effect": "起动【战区/回合1次】：裁剪我方卡组顶1张卡。如此做后，我方抽2张卡，并且把战区的此卡移动至敌方基地。\n触发【场上/回合1次】：我方回合开始时，若此卡拥有者为敌方，则裁剪我方卡组底3张卡。", "rarity": "CR", "set": "CB01", "art": "img/cards/CB01-006-V2.webp"},
 {"id": "CB01-007", "card_no": "CB01-007", "name": "「梦幻泡影」玛丽·简·沃森", "type": "Character", "level": 1, "power": "2500", "attackRange": "0", "attribute": "Yellow", "feature": "多元/人类/蛛网", "effect": "【唯一】【应对】\n常驻【后卫】：敌方回合，我方先锋区特征含有【蛛网】的角色获得战力+1000。\n起动【基地/回合1次】：裁剪我方撤退区1张特征含有【人类】的角色。", "rarity": "CR", "set": "CB01", "art": "img/cards/CB01-007.webp"},
-{"id": "CB01-007-V2", "card_no": "CB01-007", "name": "「梦幻泡影」玛丽·简·沃森", "type": "Character", "level": 1, "power": "2500", "attackRange": "0", "attribute": "Yellow", "feature": "多元/人类/蛛网", "effect": "【唯一】【应对】\n常驻【后卫】：敌方回合，我方先锋区特征含有【蛛网】的角色获得战力+1000。\n起动【基地/回合1次】：裁剪我方撤退区1张特征含有【人类】的角色。", "rarity": "CR", "set": "CB01", "art": "img/cards/CB01-007-V2.webp"}];
+{"id": "CB01-007-V2", "card_no": "CB01-007", "name": "「梦幻泡影」玛丽·简·沃森", "type": "Character", "level": 1, "power": "2500", "attackRange": "0", "attribute": "Yellow", "feature": "多元/人类/蛛网", "effect": "【唯一】【应对】\n常驻【后卫】：敌方回合，我方先锋区特征含有【蛛网】的角色获得战力+1000。\n起动【基地/回合1次】：裁剪我方撤退区1张特征含有【人类】的角色。", "rarity": "CR", "set": "CB01", "art": "img/cards/CB01-007-V2.webp"},
+{"id": "TR02-001", "card_no": "TR02-001", "name": "「Path to Revenge」Doctor Doom", "type": "Character", "level": 5, "power": "2000", "attackRange": "3", "attribute": "Green", "feature": "Human/Latveria", "effect": "UNIQUE\nAUTO【FIELD】:If this card has 3 or more attached cards, this card gets the ability 【ONSLAUGHT】.\nTRIG【FIELD】:When this card would have a card attached to it, 1 of your opponent's characters on BATTLE gets Power-1000 this turn. If you do and that character is retreated by this effect, you prune that character.", "rarity": "TR", "set": "TR02", "art": "img/cards/TR02-001.webp"}];
 
 // expose for app.js
 window.MHR_DATA = { CARDS, CARD_SETS, RARITIES, ATTRIBUTES };
