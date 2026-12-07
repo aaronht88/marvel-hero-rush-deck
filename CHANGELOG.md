@@ -4,6 +4,14 @@ All notable changes to the Marvel Hero Rush Deck Builder.
 
 > 版本編號格式：X.Y.Z-beta。此檔案只記錄最新版本改動；完整歷史見 Git commit log。
 
+## [1.6.23-beta] — 2026-12-07
+
+### 新料
+- **卡庫**：收錄電影活動特典 `TR02-001`「Path to Revenge」Doctor Doom。卡圖為官方海報上的戲院 logo 版本，印刷稀有度為 TR。此卡與 `TB01-001`「Lord of Battleworld」Doctor Doom 是兩張不同的卡。卡庫 **683 → 684**（529 角色 + 155 Rush Point）。
+- **分享碼**：新增系列字母 O＝TR02。舊有 A–N 分享碼的解讀方式不變。
+- **News**：香港新增站內稿「今次 Doctor Doom 特典怎麼獲得？TB01-001 與「Path to Revenge」卡效整理」（`editorial-doctor-doom-promos-2026-12`）。提及卡牌為 `TB01-001`、`TB01-001-V2`、`TB01-001-V3`、`TR02-001`。
+- 版本／cache-bust **1.6.23-beta**
+
 ## [1.6.22-beta] — 2026-11-30
 
 ### 新料

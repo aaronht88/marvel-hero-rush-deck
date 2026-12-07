@@ -16,7 +16,8 @@ Optional hand-written rewrites live in data/news_overrides.json, keyed by item i
     ({"zh-HK","zh-CN","en"}), plus source_name, source_url, related_deck_ids, related_decks,
     featured_cards (card ids for simulator-style mockups).
   Editorial stubs (id starts with editorial-) are preserved / injected on each fetch
-  so hand-authored tournament roundups are not dropped when the official list refreshes.
+  so hand-authored articles are not dropped when the official list refreshes.
+  A stub that already lives under hk stays in hk. Other editorial ids stay in intl.
   See docs/NEWS_ARTICLES.md. Existing entries are kept if a source fails.
 """
 import json, re, sys, urllib.request
@@ -324,24 +325,54 @@ def editorial_stub_from_override(oid, ov, old_item=None):
     return stub
 
 
+def _hk_sort_key(it):
+    return (it.get("date", ""), it.get("time", ""), it.get("id", ""))
+
+
+def _insert_hk(items, item):
+    """Insert by date/time/id without reordering rows that are already in items."""
+    key = _hk_sort_key(item)
+    for i, it in enumerate(items):
+        if _hk_sort_key(it) > key:
+            items.insert(i, item)
+            return
+    items.append(item)
+
+
 def merge_editorial(out, old, ovr):
-    """Keep / inject editorial-* articles so fetch_news does not drop hand-authored stubs."""
-    seen = {it["id"] for it in out.get("intl", [])}
-    old_by_id = {
-        it["id"]: it
-        for it in (old.get("intl") or [])
-        if str(it.get("id", "")).startswith("editorial-")
-    }
-    for oid, old_item in old_by_id.items():
-        if oid in seen:
-            continue
-        out["intl"].append(editorial_stub_from_override(oid, ovr.get(oid, {}), old_item))
-        seen.add(oid)
+    """Keep / inject editorial-* articles so fetch_news does not drop hand-authored stubs.
+
+    Stubs that already live under hk stay in hk. Other editorial-* ids stay in intl.
+    """
+    def place(bucket, oid, old_item):
+        stub = editorial_stub_from_override(oid, ovr.get(oid, {}), old_item)
+        if bucket == "hk":
+            _insert_hk(out["hk"], stub)
+        else:
+            out["intl"].append(stub)
+
+    for bucket in ("intl", "hk"):
+        seen = {it.get("id") for it in out.get(bucket, [])}
+        old_by_id = {
+            it["id"]: it
+            for it in (old.get(bucket) or [])
+            if str(it.get("id", "")).startswith("editorial-")
+        }
+        for oid, old_item in old_by_id.items():
+            if oid in seen:
+                continue
+            place(bucket, oid, old_item)
+            seen.add(oid)
+
+    intl_seen = {it.get("id") for it in out.get("intl", [])}
+    hk_seen = {it.get("id") for it in out.get("hk", [])}
     for oid, ov in ovr.items():
-        if not str(oid).startswith("editorial-") or oid in seen:
+        if not str(oid).startswith("editorial-"):
             continue
-        out["intl"].append(editorial_stub_from_override(oid, ov, None))
-        seen.add(oid)
+        if oid in intl_seen or oid in hk_seen:
+            continue
+        place("intl", oid, None)
+        intl_seen.add(oid)
     out["intl"].sort(key=lambda it: it.get("date", ""), reverse=True)
 
 

@@ -94,4 +94,4 @@
 
 ## 編輯群原創文章（editorial-*）
 
-無官方 API id 嘅站內稿（例如賽事四強總覽）用 `editorial-<slug>-YYYY-MM-DD` 做 id：同時寫入 `news_overrides.json` 與 `news.json` intl stub。`scripts/fetch_news.py` 每次抓取會保留／注入呢啲 id，唔會被官方列表蓋掉。
+無官方 API id 嘅站內稿（例如賽事四強總覽）用 `editorial-<slug>-YYYY-MM-DD` 做 id：同時寫入 `news_overrides.json` 與 `news.json`。`scripts/fetch_news.py` 每次抓取會保留／注入呢啲 id，唔會被官方列表蓋掉。預設注入 `intl`；如果 stub 本來喺 `hk`，抓取後仍然留喺 `hk`，唔會搬去 `intl`。
