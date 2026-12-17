@@ -7,9 +7,10 @@ All notable changes to the Marvel Hero Rush Deck Builder.
 ## [1.6.24-beta] — 2026-12-17
 
 ### 新料
-- **卡庫**：收錄官方擴充包 DOOMSDAY【BP02】（官方 cardlist，2026-12-17）。175 張印刷（BP02-001～120：134 張角色 + 41 張 Rush Point），附官方卡圖。英文卡名與效果來自官方英文 API；簡中卡名、特徵與效果來自官方 zh-CN。繁中介面仍顯示官方英文卡文，因為 zh-TW 尚未刊出 BP02，站內沒有逐卡繁中卡文。卡庫 **684 → 859**（663 角色 + 196 Rush Point）。
-- **分享碼**：新增系列字母 P＝BP02。舊有 A–O 分享碼的解讀方式不變。伺服器解析補上 1.6.23 客戶端已有的 O＝TR02。
-- **未另造卡**：官方 API 沒有新的 TR、TB 或 PB 卡號（沒有 TB02、PB03，亦沒有 Path to Salvation）。卡庫裡的 TR02-001、TB01 與 PB01／PB02 維持不變。
+- **卡庫**：收錄官方擴充包 DOOMSDAY【BP02】（官方 cardlist，2026-12-17）。175 張印刷（BP02-001～120：134 張角色 + 41 張 Rush Point），附官方卡圖。英文卡名與效果來自官方英文 API；簡中卡名、特徵與效果來自官方 zh-CN。繁中介面仍顯示官方英文卡文，因為 zh-TW 尚未刊出 BP02，站內沒有逐卡繁中卡文。
+- **卡庫**：另收實體特典 `TB02-003`「Path to Salvation」Doctor Doom（TR，Lv3，綠，R-1／戰力 3500，Human/Latveria）。此卡不在官方 API。卡圖裁自公開 Carousell 原卡照片。沒有簡中或繁中譯名。`TR02-001`「Path to Revenge」Doctor Doom 的編號與分享碼字母 O 維持不變；該卡圖角位印的是 TB02-001 TR。卡庫 **684 → 860**（664 角色 + 196 Rush Point）。
+- **分享碼**：新增系列字母 P＝BP02、Q＝TB02。舊有 A–O 分享碼的解讀方式不變。伺服器解析補上 1.6.23 客戶端已有的 O＝TR02。
+- **未另造卡**：沒有 PB03。官方產品表仍只有 PB01-A、PB01-B、PB02。沒有 TB02-002，也沒有 GEA 評級磚。
 - 版本／cache-bust **1.6.24-beta**
 
 ## [1.6.23-beta] — 2026-12-07

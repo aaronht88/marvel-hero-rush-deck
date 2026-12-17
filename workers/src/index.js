@@ -290,12 +290,12 @@ async function handleSyncPut(request, env, user) {
 
 /** Server-side share-code parse (compact + legacy). No card DB — ids + qty only. */
 // A–I are stable. J=SD05 K=SD06 L=LP01 M=PB02 N=CB01 (1.6.14).
-// O=TR02 (1.6.23). P=BP02 (1.6.24). Existing letters are not shifted.
+// O=TR02 (1.6.23). P=BP02, Q=TB02 (1.6.24). Existing letters are not shifted.
 const LETTER_SERIES = {
   A: "BP01", B: "SD01", C: "SD02", D: "SD03", E: "SD04",
   F: "EB01", G: "PB01", H: "TB01", I: "SP01",
   J: "SD05", K: "SD06", L: "LP01", M: "PB02", N: "CB01",
-  O: "TR02", P: "BP02",
+  O: "TR02", P: "BP02", Q: "TB02",
 };
 
 function parseShareCode(code) {
@@ -314,7 +314,7 @@ function parseShareCode(code) {
       cardsPart = s.slice(idx + 1);
     }
     const entries = [];
-    if (/^[A-P]/.test(cardsPart)) {
+    if (/^[A-Q]/.test(cardsPart)) {
       let i = 0;
       while (i < cardsPart.length) {
         const letter = cardsPart[i++];
@@ -329,7 +329,7 @@ function parseShareCode(code) {
           if (!v) return null;
           // Same rule as the client: a digit copy count is not part of -V.
           const next = cardsPart[i];
-          if (v.length > 1 && (!next || /[A-P]/.test(next))) {
+          if (v.length > 1 && (!next || /[A-Q]/.test(next))) {
             const qty = parseInt(v.slice(-1), 36);
             id += "-V" + v.slice(0, -1);
             if (!qty || qty < 1) return null;

@@ -33,6 +33,7 @@ const CARD_SETS = {
   "PB01-B": "PB01-B · Promotion Pack B",
   PB02: "PB02 · Promotion Pack",
   TB01: "TB01 · Treasure Booster",
+  TB02: "TB02 · Treasure Booster",
   TR02: "TR02",
   BP01: "BP01 · The Avengers (Booster)",
   BP02: "BP02 · DOOMSDAY (Booster)",
@@ -910,7 +911,8 @@ const CARDS = [{"id": "BP01-001", "card_no": "BP01-001", "name": "「Antimatter�
 {"id": "BP02-119", "card_no": "BP02-119", "name": "RUSH POINT", "type": "impact", "level": "", "power": "", "attackRange": "", "attribute": "", "feature": "", "effect": "", "rarity": "C", "set": "BP02", "art": "img/cards/BP02-119.webp"},
 {"id": "BP02-119-V2", "card_no": "BP02-119", "name": "RUSH POINT", "type": "impact", "level": "", "power": "", "attackRange": "", "attribute": "", "feature": "", "effect": "", "rarity": "SEC", "set": "BP02", "art": "img/cards/BP02-119-V2.webp"},
 {"id": "BP02-120", "card_no": "BP02-120", "name": "RUSH POINT", "type": "impact", "level": "", "power": "", "attackRange": "", "attribute": "", "feature": "", "effect": "", "rarity": "C", "set": "BP02", "art": "img/cards/BP02-120.webp"},
-{"id": "BP02-120-V2", "card_no": "BP02-120", "name": "RUSH POINT", "type": "impact", "level": "", "power": "", "attackRange": "", "attribute": "", "feature": "", "effect": "", "rarity": "SEC", "set": "BP02", "art": "img/cards/BP02-120-V2.webp"}];
+{"id": "BP02-120-V2", "card_no": "BP02-120", "name": "RUSH POINT", "type": "impact", "level": "", "power": "", "attackRange": "", "attribute": "", "feature": "", "effect": "", "rarity": "SEC", "set": "BP02", "art": "img/cards/BP02-120-V2.webp"},
+{"id": "TB02-003", "card_no": "TB02-003", "name": "「Path to Salvation」Doctor Doom", "type": "Character", "level": 3, "power": "3500", "attackRange": "1", "attribute": "Green", "feature": "Human/Latveria", "effect": "UNIQUE\nTRIG【BATTLE】: When this card enters the field, you may discard the top 2 cards of your deck. If you do, you draw 1 card.", "rarity": "TR", "set": "TB02", "art": "img/cards/TB02-003.webp"}];
 
 // expose for app.js
 window.MHR_DATA = { CARDS, CARD_SETS, RARITIES, ATTRIBUTES };
