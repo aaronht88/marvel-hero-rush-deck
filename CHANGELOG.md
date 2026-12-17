@@ -4,6 +4,14 @@ All notable changes to the Marvel Hero Rush Deck Builder.
 
 > 版本編號格式：X.Y.Z-beta。此檔案只記錄最新版本改動；完整歷史見 Git commit log。
 
+## [1.6.24-beta] — 2026-12-17
+
+### 新料
+- **卡庫**：收錄官方擴充包 DOOMSDAY【BP02】（官方 cardlist，2026-12-17）。175 張印刷（BP02-001～120：134 張角色 + 41 張 Rush Point），附官方卡圖。英文卡名與效果來自官方英文 API；簡中卡名、特徵與效果來自官方 zh-CN。繁中介面仍顯示官方英文卡文，因為 zh-TW 尚未刊出 BP02，站內沒有逐卡繁中卡文。卡庫 **684 → 859**（663 角色 + 196 Rush Point）。
+- **分享碼**：新增系列字母 P＝BP02。舊有 A–O 分享碼的解讀方式不變。伺服器解析補上 1.6.23 客戶端已有的 O＝TR02。
+- **未另造卡**：官方 API 沒有新的 TR、TB 或 PB 卡號（沒有 TB02、PB03，亦沒有 Path to Salvation）。卡庫裡的 TR02-001、TB01 與 PB01／PB02 維持不變。
+- 版本／cache-bust **1.6.24-beta**
+
 ## [1.6.23-beta] — 2026-12-07
 
 ### 新料

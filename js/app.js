@@ -4,7 +4,7 @@
 // Depends on: i18n.js, cards.js (window.MHR_DATA), rules.js (window.MHR_RULES)
 
 (function () {
-  const APP_VERSION = "1.6.23-beta";
+  const APP_VERSION = "1.6.24-beta";
   const { CARDS, RARITIES, CARD_SETS, ATTRIBUTES } = window.MHR_DATA;
   const RULES = window.MHR_RULES;
   const { t, setLang, getLang } = window.MHR_I18N;
@@ -679,20 +679,23 @@
   // Series letters A–I stay fixed so old share codes keep decoding.
   // Added in 1.6.14: J=SD05 K=SD06 L=LP01 M=PB02 N=CB01.
   // Added in 1.6.23: O=TR02.
+  // Added in 1.6.24: P=BP02. Existing letters are not shifted.
   const SERIES_LETTER = {
     SP01: "I", EB01: "F", PB01: "G", TB01: "H", BP01: "A",
     SD01: "B", SD02: "C", SD03: "D", SD04: "E",
     SD05: "J", SD06: "K", LP01: "L", PB02: "M", CB01: "N", TR02: "O",
+    BP02: "P",
   };
   const LETTER_SERIES = {
     A: "BP01", B: "SD01", C: "SD02", D: "SD03", E: "SD04",
     F: "EB01", G: "PB01", H: "TB01", I: "SP01",
     J: "SD05", K: "SD06", L: "LP01", M: "PB02", N: "CB01", O: "TR02",
+    P: "BP02",
   };
   function encodeShareFor(cardsArr, deckName) {
     let out = "";
     for (const [id, qty] of cardsArr) {
-      const m = id.match(/^(SP01|EB01|PB0[12]|TB01|BP01|LP01|CB01|TR02|SD0[1-6])-(\d{3})(-V(\d+))?$/);
+      const m = id.match(/^(SP01|EB01|PB0[12]|TB01|BP0[12]|LP01|CB01|TR02|SD0[1-6])-(\d{3})(-V(\d+))?$/);
       if (!m) return encodeShareForLegacy(cardsArr); // unknown id → fall back to legacy
       out += SERIES_LETTER[m[1]] + m[2] + (m[4] ? "v" + m[4] : "") + Math.min(qty | 0, 35).toString(36);
     }
@@ -718,7 +721,7 @@
         cardsPart = s.slice(idx + 1);
       }
       let m;
-      if (/^[A-O]/.test(cardsPart)) {
+      if (/^[A-P]/.test(cardsPart)) {
         // compact format: starts with a series letter
         m = new Map();
         let i = 0;
@@ -736,7 +739,7 @@
             // sit against the version. If the next character starts another card
             // (or the code ends), that last digit is the count, not the version.
             const next = cardsPart[i];
-            if (v.length > 1 && (!next || /[A-O]/.test(next))) {
+            if (v.length > 1 && (!next || /[A-P]/.test(next))) {
               const qty = parseInt(v.slice(-1), 36);
               id += "-V" + v.slice(0, -1);
               if (qty > 0 && getCard(id)) m.set(id, qty);
@@ -1533,10 +1536,11 @@
     });
     // Extra rush heuristic by known number ranges if type missing
     r.deck.forEach((qty, id) => {
-      const m = String(id).match(/^(BP01|SP01|EB01|LP01|PB0[12]|TB01|CB01|SD0[1-6])-(\d{3})/);
+      const m = String(id).match(/^(BP0[12]|SP01|EB01|LP01|PB0[12]|TB01|CB01|SD0[1-6])-(\d{3})/);
       if (!m) return;
       const set = m[1], n = parseInt(m[2], 10);
       if (set === "BP01" && n >= 121 && n <= 150) rush = true;
+      if (set === "BP02" && n >= 101 && n <= 120) rush = true;
       if (set === "SP01" && n >= 81 && n <= 100) rush = true;
       if (/^SD0[1-4]$/.test(set) && n >= 121) rush = true;
       if ((set === "SD05" || set === "SD06") && n === 19) rush = true;
