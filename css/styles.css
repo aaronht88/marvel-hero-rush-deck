@@ -30,10 +30,12 @@
   --cal-weekly: #f5c518;
   --cal-monthly: #e62429;
   --cal-special: #3d8bff;
+  --cal-private: #9b59e0;
   --cal-other: #a39990;
   --cal-weekly-past: #b0943a;
   --cal-monthly-past: #a84342;
   --cal-special-past: #5477ad;
+  --cal-private-past: #7a5aa8;
   --cal-other-past: #7a726a;
   --orange: #f07a12;
   --purple: #9b59e0;
@@ -1098,6 +1100,7 @@ body.modal-open { overflow: hidden; }
 .cal-day.has-series-weekly { border-color: rgba(245, 197, 24, .55); }
 .cal-day.has-series-monthly { border-color: rgba(230, 36, 41, .55); }
 .cal-day.has-series-special { border-color: rgba(61, 139, 255, .55); }
+.cal-day.has-series-private { border-color: rgba(155, 89, 224, .55); }
 .cal-day.has-series-other { border-color: rgba(163, 153, 144, .55); }
 .cal-day.is-before .cal-num { opacity: .72; }
 .cal-day.is-before.has-events { background: rgba(16, 12, 14, .62); }
@@ -1117,14 +1120,17 @@ body.modal-open { overflow: hidden; }
 .cal-dot.cal-dot-weekly { background: var(--cal-weekly); }
 .cal-dot.cal-dot-monthly { background: var(--cal-monthly); }
 .cal-dot.cal-dot-special { background: var(--cal-special); }
+.cal-dot.cal-dot-private { background: var(--cal-private); }
 .cal-dot.cal-dot-other { background: var(--cal-other); }
 .cal-day.is-past-mark .cal-dot.cal-dot-weekly { background: var(--cal-weekly-past); }
 .cal-day.is-past-mark .cal-dot.cal-dot-monthly { background: var(--cal-monthly-past); }
 .cal-day.is-past-mark .cal-dot.cal-dot-special { background: var(--cal-special-past); }
+.cal-day.is-past-mark .cal-dot.cal-dot-private { background: var(--cal-private-past); }
 .cal-day.is-past-mark .cal-dot.cal-dot-other { background: var(--cal-other-past); }
 .cal-day.is-past-mark.has-series-weekly:not(.is-selected) { border-color: rgba(176, 148, 58, .7); }
 .cal-day.is-past-mark.has-series-monthly:not(.is-selected) { border-color: rgba(168, 67, 66, .7); }
 .cal-day.is-past-mark.has-series-special:not(.is-selected) { border-color: rgba(84, 119, 173, .75); }
+.cal-day.is-past-mark.has-series-private:not(.is-selected) { border-color: rgba(122, 90, 168, .75); }
 .cal-day.is-past-mark.has-series-other:not(.is-selected) { border-color: rgba(122, 114, 106, .7); }
 .cal-count { font-family: var(--display); font-size: 12px; color: var(--text); line-height: 1; }
 .cal-legend {
@@ -1149,18 +1155,22 @@ body.modal-open { overflow: hidden; }
 .cal-event.is-series-weekly { border-left-color: var(--cal-weekly); }
 .cal-event.is-series-monthly { border-left-color: var(--cal-monthly); }
 .cal-event.is-series-special { border-left-color: var(--cal-special); }
+.cal-event.is-series-private { border-left-color: var(--cal-private); }
 .cal-event.is-series-other { border-left-color: var(--cal-other); }
 .cal-event.is-past.is-series-weekly { border-left-color: var(--cal-weekly-past); }
 .cal-event.is-past.is-series-monthly { border-left-color: var(--cal-monthly-past); }
 .cal-event.is-past.is-series-special { border-left-color: var(--cal-special-past); }
+.cal-event.is-past.is-series-private { border-left-color: var(--cal-private-past); }
 .cal-event.is-past.is-series-other { border-left-color: var(--cal-other-past); }
 .news-item.is-series-weekly { border-left: 3px solid var(--cal-weekly); }
 .news-item.is-series-monthly { border-left: 3px solid var(--cal-monthly); }
 .news-item.is-series-special { border-left: 3px solid var(--cal-special); }
+.news-item.is-series-private { border-left: 3px solid var(--cal-private); }
 .news-item.is-series-other { border-left: 3px solid var(--cal-other); }
 .news-item.is-past.is-series-weekly { border-left-color: var(--cal-weekly-past); }
 .news-item.is-past.is-series-monthly { border-left-color: var(--cal-monthly-past); }
 .news-item.is-past.is-series-special { border-left-color: var(--cal-special-past); }
+.news-item.is-past.is-series-private { border-left-color: var(--cal-private-past); }
 .news-item.is-past.is-series-other { border-left-color: var(--cal-other-past); }
 .cal-series {
   display: inline-block; flex: 0 0 auto; font-size: 12px; line-height: 1.4;
@@ -1169,10 +1179,12 @@ body.modal-open { overflow: hidden; }
 .cal-series-weekly { color: #1a1202; background: var(--cal-weekly); border-color: var(--cal-weekly); }
 .cal-series-monthly { color: #fff; background: var(--cal-monthly); border-color: var(--cal-monthly); }
 .cal-series-special { color: #071018; background: var(--cal-special); border-color: var(--cal-special); }
+.cal-series-private { color: #fff; background: var(--cal-private); border-color: var(--cal-private); }
 .cal-series-other { color: var(--text); background: transparent; border-color: var(--cal-other); }
 .cal-event.is-past .cal-series-weekly { color: #1a1202; background: var(--cal-weekly-past); border-color: var(--cal-weekly-past); }
 .cal-event.is-past .cal-series-monthly { color: #fff; background: var(--cal-monthly-past); border-color: var(--cal-monthly-past); }
 .cal-event.is-past .cal-series-special { color: #071018; background: var(--cal-special-past); border-color: var(--cal-special-past); }
+.cal-event.is-past .cal-series-private { color: #fff; background: var(--cal-private-past); border-color: var(--cal-private-past); }
 .cal-event.is-past .cal-series-other { color: var(--muted); background: transparent; border-color: var(--cal-other-past); }
 .cal-event:last-child { margin-bottom: 0; }
 .cal-event.is-past { opacity: .62; }

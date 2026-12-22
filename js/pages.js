@@ -580,11 +580,12 @@
     }
   }
 
-  const SERIES_ORDER = ["weekly", "monthly", "special", "other"];
+  const SERIES_ORDER = ["weekly", "monthly", "special", "private", "other"];
   const SERIES_KEY = {
     weekly: "calSeriesWeekly",
     monthly: "calSeriesMonthly",
     special: "calSeriesSpecial",
+    private: "calSeriesPrivate",
     other: "calSeriesOther",
   };
 
@@ -600,6 +601,8 @@
    *           and leftover official-style Mato monthlies.
    * special 特別賽 — other official events only (Gift from Doom, Infinity Clash, or any
    *           other @marvelherorush.asia item that is not weekly or monthly).
+   * private 私賽 — shop private tournaments (id token private, or title/format 私賽 /
+   *           私赛 / private tournament). Not weekly, monthly, or official specials.
    * other   其他 — leftover unofficial Mato "Tournament" and other non-official shop
    *           events. Do not paint these as specials.
    */
@@ -643,17 +646,25 @@
     return low.indexOf("gift from doom") >= 0 || low.indexOf("infinity clash") >= 0;
   }
 
+  function mentionsPrivate(text, low) {
+    return text.indexOf("私賽") >= 0 || text.indexOf("私赛") >= 0
+      || low.indexOf("private tournament") >= 0
+      || /(^|[^a-z])private([^a-z]|$)/.test(low);
+  }
+
   function eventSeries(it) {
     const id = String((it && it.id) || "").toLowerCase();
     if (id.indexOf("weekly-casual") >= 0) return "weekly";
     if (id.indexOf("monthly-competitive") >= 0 || id.indexOf("monthly-tournament") >= 0 || id.indexOf("monthly-event") >= 0) return "monthly";
     if (/(^|[-_])monthly($|[-_])/.test(id)) return "monthly";
     if (id.indexOf("gift-from-doom") >= 0 || id.indexOf("infinity-clash") >= 0) return "special";
+    if (/(^|[-_])private($|[-_])/.test(id)) return "private";
     const text = seriesHaystack(it);
     const low = text.toLowerCase();
     if (mentionsWeekly(text, low)) return "weekly";
     if (mentionsMonthly(text, low)) return "monthly";
     if (mentionsNamedSpecial(low)) return "special";
+    if (mentionsPrivate(text, low)) return "private";
     if (isOfficialAsia(it)) return "special";
     return "other";
   }
