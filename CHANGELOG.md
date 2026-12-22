@@ -8,7 +8,7 @@ All notable changes to the Marvel Hero Rush Deck Builder.
 
 ### 新料
 - **香港賽事月曆**：新增系列「私賽」（簡中「私赛」、英文 Private）。圖例、圓點、標籤與左側色條使用獨立紫色，與周賽（金）、月賽（紅）、特別賽（藍）、其他（灰）分開。既有周賽、月賽、特別賽、其他的分類與顏色不變。
-- **News**：香港新增 Card Lab 店舖公告「Card Lab｜Marvel Hero Rush 第一屆私賽」（2026-12-30 20:00，紅磡）。此場列為私賽，來源為店舖公告，並非官方 Instagram。既有 2026-12-23 Card Lab 週常賽維持不變。
+- **News**：香港新增 Card Lab 店舖公告「Card Lab｜Marvel Hero Rush 第一屆私賽」（2026-12-30 20:00，紅磡），以及 Billy’s Club 店舖公告「Billy’s Club TCG 開幕私賽｜Marvel Hero Rush」（2026-12-23 20:00，旺角）。兩場均列為私賽，來源為店舖公告，並非官方 Instagram。既有 2026-12-23 CARD SLASH、Card Lab、純白鎮週常賽維持不變。
 - 版本／cache-bust **1.6.25-beta**
 
 ## [1.6.24-beta] — 2026-12-17
